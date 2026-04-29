@@ -1,0 +1,93 @@
+// Tasks
+
+<script>
+const user = {
+  name: "John",
+  age: null,
+  email: undefined,
+  phone: ""
+};
+
+console.log('Check Empty Fields')
+let fields=true
+const checkfields=(user)=>{
+    if(user.name=="" || user.name==undefined || user.name==null)
+{
+    console.log('User Name is Missing');
+    fields=false
+}
+if(user.age=="" || user.age==undefined || user.age==null)
+{
+console.log('User Age is Missing')
+    fields=false
+}
+if(user.email=="" || user.email==undefined || user.email==null)
+{
+console.log('User Email is Missing')
+    fields=false
+}
+if(user.phone=="" || user.phone==undefined || user.phone==null)
+{
+console.log('User Phone Number is Missing')
+    fields=false
+}
+if(fields) 
+console.log('All fields are Filled')  
+}
+checkfields(user)
+
+// Task 2 Cart total is showing wrong. Find the bug and fix it:
+const price = 10;
+const quantity = 3;
+const total = price + quantity;
+
+console.log('The values are string. So it shows the wrong answer')
+console.log(total);
+
+// Task 3 All timers are logging the same value. Find the bug and fix it:
+
+
+console.log('i is declared as var so it shows the same value')
+for (let i = 1; i <= 3; i++) {
+
+  setTimeout(() => {
+    console.log(i);
+  }, 1000);
+}
+
+// Task 4 This feature flag code gives unexpected results. Find the scope issue and fix it:
+
+
+const checkAccess=()=> {
+        var isLoggedIn = true;
+
+  if (isLoggedIn) {
+   var isLoggedIn = false;
+    console.log("inside:", isLoggedIn);
+  }
+  console.log("outside:", isLoggedIn);
+}
+checkAccess();
+
+// Task 5 Build a simple counter using closure where each counter works independently:
+
+ const makeCounter=()=> {
+  let count = 0;
+
+  const innerfunction= () =>{
+    count++;
+    console.log(count);
+    
+  };
+      return innerfunction
+
+}
+
+const c1 = makeCounter();
+const c2 = makeCounter();
+
+c1(); 
+c1(); 
+c2();
+
+</script>
